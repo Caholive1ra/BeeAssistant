@@ -242,7 +242,7 @@ const Index = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <Card className="p-12 bg-gradient-to-br from-primary to-primary-dark text-primary-foreground relative overflow-hidden">
+            <Card className="p-12 bg-gradient-to-br from-primary to-primary-hover text-primary-foreground relative overflow-hidden">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.1),transparent_50%)]" />
               <div className="relative max-w-3xl mx-auto text-center">
                 <MessageSquare className="w-16 h-16 mx-auto mb-6 opacity-90" />

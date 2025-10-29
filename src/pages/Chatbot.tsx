@@ -76,10 +76,17 @@ export default function Chatbot() {
   };
 
   return (
-    <div className="h-[calc(100vh-4rem)] flex flex-col bg-background">
+    <div className="h-screen flex flex-col bg-background">
+      {/* Top Bar with Avatar */}
+      <div className="flex justify-end items-center px-6 py-4 border-b border-border">
+        <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+          <span className="text-primary-foreground text-sm font-bold">U</span>
+        </div>
+      </div>
+
       <div className="flex-1 overflow-hidden">
-        <ScrollArea className="h-full px-4 py-6">
-          <div className="max-w-4xl mx-auto space-y-4">
+        <ScrollArea className="h-full px-6 py-6">
+          <div className="max-w-5xl mx-auto space-y-4">
             {messages.map((message) => (
               <div
                 key={message.id}
@@ -89,10 +96,8 @@ export default function Chatbot() {
                 )}
               >
                 {message.role === "assistant" && (
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-primary-hover flex items-center justify-center flex-shrink-0">
-                    <span className="text-primary-foreground text-sm font-bold">
-                      AI
-                    </span>
+                  <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0 text-xl">
+                    🐝
                   </div>
                 )}
                 <div
@@ -119,20 +124,16 @@ export default function Chatbot() {
                   </p>
                 </div>
                 {message.role === "user" && (
-                  <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center flex-shrink-0">
-                    <span className="text-secondary-foreground text-sm font-bold">
-                      U
-                    </span>
+                  <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+                    <span className="text-primary-foreground text-sm font-bold">U</span>
                   </div>
                 )}
               </div>
             ))}
             {isTyping && (
               <div className="flex gap-3 animate-fade-in">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-primary-hover flex items-center justify-center flex-shrink-0">
-                  <span className="text-primary-foreground text-sm font-bold">
-                    AI
-                  </span>
+                <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0 text-xl">
+                  🐝
                 </div>
                 <div className="bg-card text-card-foreground border border-border rounded-2xl px-4 py-3 shadow-md">
                   <div className="flex gap-1">
@@ -149,9 +150,9 @@ export default function Chatbot() {
       </div>
 
       {/* Input Area */}
-      <div className="border-t border-border bg-card p-4 shadow-lg">
-        <div className="max-w-4xl mx-auto">
-          <div className="flex gap-2">
+      <div className="px-6 pb-6">
+        <div className="max-w-5xl mx-auto">
+          <div className="bg-card border-4 border-primary rounded-[18px] h-input-height flex items-center px-4 gap-3 shadow-xl">
             <input
               ref={fileInputRef}
               type="file"
@@ -159,35 +160,37 @@ export default function Chatbot() {
               onChange={handleFileUpload}
               accept=".pdf,.doc,.docx,.txt"
             />
-            <Button
-              variant="outline"
-              size="icon"
+            <button
               onClick={() => fileInputRef.current?.click()}
-              className="flex-shrink-0"
+              className="text-foreground hover:text-primary transition-colors flex-shrink-0"
+              aria-label="Anexar arquivo"
             >
-              <Paperclip className="w-4 h-4" />
-            </Button>
-            <Input
+              <Paperclip className="w-5 h-5" />
+            </button>
+            
+            <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={(e) => e.key === "Enter" && handleSend()}
-              placeholder="Digite sua dúvida sobre a empresa..."
-              className="flex-1"
+              placeholder="Digite para o Bee Assistant..."
+              className="flex-1 bg-transparent border-none outline-none text-foreground text-base placeholder:text-muted-foreground"
               disabled={isTyping}
             />
-            <Button
+            
+            <button
               onClick={handleSend}
               disabled={!input.trim() || isTyping}
-              className="flex-shrink-0 bg-gradient-to-r from-primary to-primary-hover hover:opacity-90 transition-opacity"
+              className="text-foreground hover:text-primary transition-colors disabled:opacity-50 flex-shrink-0"
+              aria-label="Enviar mensagem"
             >
               {isTyping ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <Loader2 className="w-5 h-5 animate-spin" />
               ) : (
-                <Send className="w-4 h-4" />
+                <Send className="w-5 h-5" />
               )}
-            </Button>
+            </button>
           </div>
-          <p className="text-xs text-muted-foreground mt-2 text-center">
+          <p className="text-xs text-muted-foreground mt-3 text-center">
             Powered by IBM watsonx Assistant + Discovery (RAG)
           </p>
         </div>

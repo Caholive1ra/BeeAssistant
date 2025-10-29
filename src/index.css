@@ -8,128 +8,52 @@
 
 @layer base {
   :root {
-    /* IBM Blue Color Palette */
-    --ibm-blue: 217 91% 50%;
-    --ibm-blue-dark: 217 100% 42%;
-    --ibm-blue-light: 217 89% 61%;
-    
-    /* Corporate Grays */
-    --gray-50: 210 20% 98%;
-    --gray-100: 214 15% 91%;
-    --gray-200: 214 14% 83%;
-    --gray-300: 213 13% 71%;
-    --gray-400: 215 14% 54%;
-    --gray-500: 215 16% 47%;
-    --gray-600: 215 19% 35%;
-    --gray-700: 215 25% 27%;
-    --gray-800: 217 33% 17%;
-    --gray-900: 222 47% 11%;
-    
-    /* Semantic Tokens */
-    --background: var(--gray-50);
-    --foreground: var(--gray-900);
-
-    --card: 0 0% 100%;
-    --card-foreground: var(--gray-900);
-
-    --popover: 0 0% 100%;
-    --popover-foreground: var(--gray-900);
-
-    --primary: var(--ibm-blue);
+    /* Bee Assistant Color System */
+    --background: 0 0% 17%;
+    --foreground: 0 0% 93%;
+    --card: 0 0% 18%;
+    --card-foreground: 0 0% 93%;
+    --popover: 0 0% 18%;
+    --popover-foreground: 0 0% 93%;
+    --primary: 48 100% 54%;
     --primary-foreground: 0 0% 100%;
-    --primary-hover: var(--ibm-blue-dark);
-
-    --secondary: var(--gray-100);
-    --secondary-foreground: var(--gray-900);
-
-    --muted: var(--gray-100);
-    --muted-foreground: var(--gray-500);
-
-    --accent: var(--ibm-blue-light);
+    --primary-hover: 48 100% 45%;
+    --secondary: 0 0% 22%;
+    --secondary-foreground: 0 0% 93%;
+    --muted: 0 0% 72%;
+    --muted-foreground: 0 0% 72%;
+    --accent: 48 100% 54%;
     --accent-foreground: 0 0% 100%;
-
-    --success: 142 71% 45%;
-    --success-foreground: 0 0% 100%;
-
-    --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: var(--gray-200);
-    --input: var(--gray-200);
-    --ring: var(--ibm-blue);
-
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 23%;
+    --input: 0 0% 18%;
+    --ring: 48 100% 54%;
     --radius: 0.5rem;
+    --sidebar-width: 220px;
+    --input-height: 84px;
+    
+    /* Chart colors */
+    --chart-1: 48 100% 54%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
 
     /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--ibm-blue)) 0%, hsl(var(--ibm-blue-dark)) 100%);
-    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(var(--gray-50)) 100%);
-    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(var(--gray-50)) 100%);
-
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-hover)) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--background)) 100%);
+    
     /* Shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(var(--gray-900) / 0.05);
-    --shadow-md: 0 4px 6px -1px hsl(var(--gray-900) / 0.1), 0 2px 4px -1px hsl(var(--gray-900) / 0.06);
-    --shadow-lg: 0 10px 15px -3px hsl(var(--gray-900) / 0.1), 0 4px 6px -2px hsl(var(--gray-900) / 0.05);
-    --shadow-xl: 0 20px 25px -5px hsl(var(--gray-900) / 0.1), 0 10px 10px -5px hsl(var(--gray-900) / 0.04);
-    --shadow-glow: 0 0 20px hsl(var(--ibm-blue) / 0.3);
-
-    /* Transitions */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-
-    /* Sidebar */
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: var(--gray-700);
-    --sidebar-primary: var(--ibm-blue);
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: var(--gray-100);
-    --sidebar-accent-foreground: var(--gray-900);
-    --sidebar-border: var(--gray-200);
-    --sidebar-ring: var(--ibm-blue);
-  }
-
-  .dark {
-    --background: var(--gray-900);
-    --foreground: var(--gray-50);
-
-    --card: var(--gray-800);
-    --card-foreground: var(--gray-50);
-
-    --popover: var(--gray-800);
-    --popover-foreground: var(--gray-50);
-
-    --primary: var(--ibm-blue-light);
-    --primary-foreground: var(--gray-900);
-    --primary-hover: var(--ibm-blue);
-
-    --secondary: var(--gray-700);
-    --secondary-foreground: var(--gray-50);
-
-    --muted: var(--gray-700);
-    --muted-foreground: var(--gray-400);
-
-    --accent: var(--ibm-blue);
-    --accent-foreground: var(--gray-50);
-
-    --border: var(--gray-700);
-    --input: var(--gray-700);
-    --ring: var(--ibm-blue-light);
-
-    --sidebar-background: var(--gray-800);
-    --sidebar-foreground: var(--gray-50);
-    --sidebar-primary: var(--ibm-blue-light);
-    --sidebar-primary-foreground: var(--gray-900);
-    --sidebar-accent: var(--gray-700);
-    --sidebar-accent-foreground: var(--gray-50);
-    --sidebar-border: var(--gray-700);
-    --sidebar-ring: var(--ibm-blue-light);
-
     --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.15);
     --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.2), 0 2px 4px -1px hsl(0 0% 0% / 0.12);
     --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.2), 0 4px 6px -2px hsl(0 0% 0% / 0.1);
     --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.2), 0 10px 10px -5px hsl(0 0% 0% / 0.08);
+    --shadow-glow: 0 0 20px hsl(var(--primary) / 0.3);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
 

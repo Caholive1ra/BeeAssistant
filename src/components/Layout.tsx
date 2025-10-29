@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Navbar } from "./Navbar";
+import { Sidebar } from "./Sidebar";
 
 interface LayoutProps {
   children: ReactNode;
@@ -7,8 +7,8 @@ interface LayoutProps {
 
 export const Layout = ({ children }: LayoutProps) => {
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <Navbar />
+    <div className="flex min-h-screen bg-background">
+      <Sidebar />
       <main className="flex-1">{children}</main>
     </div>
   );

@@ -15,7 +15,7 @@ const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <ThemeProvider defaultTheme="light" storageKey="onboarding-theme">
+    <ThemeProvider defaultTheme="dark" storageKey="bee-assistant-theme">
       <TooltipProvider>
         <Toaster />
         <Sonner position="top-right" />
