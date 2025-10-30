@@ -5,8 +5,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { ProtectedRoute } from "./components/ProtectedRoute";
+import { AuthenticatedHome } from "./components/AuthenticatedHome";
 import { ThemeProvider } from "./components/ThemeProvider";
-import Index from "./pages/Index";
 import Auth from "./pages/Auth";
 import Chatbot from "./pages/Chatbot";
 import Metrics from "./pages/Metrics";
@@ -23,7 +23,7 @@ const App = () => (
         <Sonner position="top-right" />
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<Index />} />
+            <Route path="/" element={<AuthenticatedHome />} />
             <Route path="/auth" element={<Auth />} />
             <Route
               path="/chatbot"
