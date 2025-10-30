@@ -1,6 +1,10 @@
-import { Link, useLocation } from "react-router-dom";
-import { MessageSquare, BarChart3, FileText, Home, Settings } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { MessageSquare, BarChart3, FileText, Home, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Button } from "./ui/button";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
+import logoBee from "@/assets/logo-bee.png";
 
 const menuItems = [
   { icon: Home, label: "Início", path: "/" },
@@ -16,14 +20,36 @@ const historyItems = [
 
 export const Sidebar = () => {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { toast } = useToast();
+
+  const handleLogout = async () => {
+    try {
+      await supabase.auth.signOut();
+      toast({
+        title: "Logout realizado",
+        description: "Até logo!",
+      });
+      navigate("/auth");
+    } catch (error: any) {
+      toast({
+        title: "Erro ao sair",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
+  };
 
   return (
     <aside className="w-sidebar bg-card border-r border-border flex flex-col h-screen sticky top-0">
       {/* Logo */}
       <div className="p-6 border-b border-border">
-        <div className="flex items-center justify-center gap-2">
-          <div className="text-4xl">🐝</div>
-          <h1 className="text-xl font-bold text-primary">Bee Assistant</h1>
+        <div className="flex items-center gap-3">
+          <img src={logoBee} alt="Bee Assistant" className="w-10 h-10" />
+          <div>
+            <h1 className="font-semibold text-lg">Bee Assistant</h1>
+            <p className="text-xs text-muted-foreground">Onboarding AI</p>
+          </div>
         </div>
       </div>
 
@@ -68,12 +94,16 @@ export const Sidebar = () => {
         </div>
       </nav>
 
-      {/* Settings Footer */}
+      {/* Logout Footer */}
       <div className="p-4 border-t border-border">
-        <button className="flex items-center gap-3 px-4 py-3 text-muted-foreground hover:text-foreground transition-colors w-full text-left rounded-lg hover:bg-card/50">
-          <Settings className="w-4 h-4" />
-          <span className="text-sm font-medium">Configurações</span>
-        </button>
+        <Button
+          onClick={handleLogout}
+          variant="ghost"
+          className="flex items-center gap-3 w-full justify-start text-muted-foreground hover:text-foreground"
+        >
+          <LogOut className="w-4 h-4" />
+          <span className="text-sm font-medium">Sair</span>
+        </Button>
       </div>
     </aside>
   );

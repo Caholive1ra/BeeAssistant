@@ -80,15 +80,10 @@ const Index = () => {
               transition={{ delay: 0.4 }}
               className="flex flex-col sm:flex-row gap-4 justify-center"
             >
-              <Link to="/chatbot">
+              <Link to="/auth">
                 <Button size="lg" className="group">
-                  Experimentar Agora
+                  Começar Agora
                   <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </Link>
-              <Link to="/metrics">
-                <Button size="lg" variant="outline">
-                  Ver Métricas
                 </Button>
               </Link>
             </motion.div>
@@ -253,16 +248,10 @@ const Index = () => {
                   Junte-se a centenas de empresas que já transformaram a experiência de novos colaboradores com IA
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Link to="/chatbot">
+                  <Link to="/auth">
                     <Button size="lg" variant="secondary" className="group">
                       Começar Gratuitamente
                       <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </Button>
-                  </Link>
-                  <Link to="/documents">
-                    <Button size="lg" variant="outline" className="bg-transparent text-primary-foreground border-primary-foreground/30 hover:bg-primary-foreground/10">
-                      <Clock className="mr-2 w-4 h-4" />
-                      Ver Documentação
                     </Button>
                   </Link>
                 </div>
