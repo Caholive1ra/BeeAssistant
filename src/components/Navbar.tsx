@@ -5,7 +5,7 @@ import { useTheme } from "./ThemeProvider";
 import { Button } from "./ui/button";
 
 const navItems = [
-  { path: "/", label: "Início", icon: Home },
+  { path: "/ibm-assistant", label: "Início", icon: Home },
   { path: "/chatbot", label: "Chatbot", icon: Bot },
   { path: "/metrics", label: "Métricas", icon: BarChart3 },
   { path: "/documents", label: "Documentos", icon: FileText },

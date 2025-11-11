@@ -7,7 +7,7 @@ import { useToast } from "@/hooks/use-toast";
 import logoBee from "@/assets/logo-bee.png";
 
 const menuItems = [
-  { icon: Home, label: "Início", path: "/" },
+  { icon: Home, label: "Início", path: "/ibm-assistant" },
   { icon: MessageSquare, label: "Chat Assistant", path: "/chatbot" },
   { icon: BarChart3, label: "Métricas", path: "/metrics" },
   { icon: FileText, label: "Documentos", path: "/documents" },

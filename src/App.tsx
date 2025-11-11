@@ -24,6 +24,7 @@ const App = () => (
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<AuthenticatedHome />} />
+            <Route path="/ibm-assistant" element={<AuthenticatedHome />} />
             <Route path="/auth" element={<Auth />} />
             <Route
               path="/chatbot"
