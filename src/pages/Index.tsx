@@ -1,10 +1,15 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ArrowRight, Bot, Zap, Shield, TrendingUp, MessageSquare, Users, Clock } from "lucide-react";
+import { ArrowRight, Bot, Zap, Shield, TrendingUp, MessageSquare } from "lucide-react";
 import { Link } from "react-router-dom";
+import logoBee from "@/assets/logo-bee.png";
+import { useAuth } from "@/context/AuthContext";
 
 const Index = () => {
+  const { user } = useAuth();
+  const userInitial = (user?.email?.charAt(0) ?? "U").toUpperCase();
+
   const features = [
     {
       icon: <Bot className="w-6 h-6" />,
@@ -58,10 +63,13 @@ const Index = () => {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.2, duration: 0.6 }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full mb-6"
+              className="mb-6 flex justify-center"
             >
-              <Zap className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium text-primary">Powered by IBM watsonx</span>
+              <img
+                src={logoBee}
+                alt="Bee Assistant logo"
+                className="w-20 h-20 object-contain drop-shadow-lg"
+              />
             </motion.div>
 
             <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
@@ -99,15 +107,19 @@ const Index = () => {
             <Card className="p-8 shadow-2xl backdrop-blur-sm bg-card/80 border-2">
               <div className="flex items-start gap-4 mb-4">
                 <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
-                  <Users className="w-5 h-5 text-muted-foreground" />
+                  <span className="text-sm font-semibold text-brand-yellow">{userInitial}</span>
                 </div>
                 <div className="flex-1 bg-muted p-4 rounded-2xl rounded-tl-none">
                   <p className="text-sm">How can I request my corporate benefits?</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
-                  <Bot className="w-5 h-5 text-primary-foreground" />
+                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center">
+                  <img
+                    src={logoBee}
+                    alt="Bee Assistant bot"
+                    className="w-5 h-5 object-contain"
+                  />
                 </div>
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}

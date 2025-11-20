@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.auth import router as auth_router
 from app.api.conversation import router as conversation_router
+from app.api.user import router as user_router
 from app.core.config import CORS_ORIGINS
 from app.db.database import engine
 from app.db.models import Base
@@ -29,6 +30,7 @@ def create_app() -> FastAPI:
 
     app.include_router(auth_router)
     app.include_router(conversation_router)
+    app.include_router(user_router)
 
     return app
 

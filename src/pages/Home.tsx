@@ -13,6 +13,7 @@ import {
   ArrowRight,
   CheckCircle2,
 } from "lucide-react";
+import logoBee from "@/assets/logo-bee.png";
 
 const Home = () => {
   const quickActions = [
@@ -21,21 +22,21 @@ const Home = () => {
       title: "Start a Conversation",
       description: "Ask the assistant anything",
       path: "/chatbot",
-      color: "bg-primary/10 text-primary",
+      color: "bg-brand-yellow/10 text-brand-yellow",
     },
     {
       icon: <FileText className="w-6 h-6" />,
       title: "View Documents",
       description: "Access corporate files",
       path: "/documents",
-      color: "bg-blue-500/10 text-blue-500",
+      color: "bg-brand-purple/15 text-brand-purple",
     },
     {
       icon: <TrendingUp className="w-6 h-6" />,
       title: "Metrics Analysis",
       description: "Review your progress",
       path: "/metrics",
-      color: "bg-green-500/10 text-green-500",
+      color: "bg-brand-plum/20 text-brand-plum",
     },
   ];
 
@@ -98,7 +99,12 @@ const Home = () => {
           className="mb-12"
         >
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            Welcome to <span className="text-primary">Bee Assistant</span> 🐝
+            Welcome to <span className="text-brand-yellow">Bee Assistant</span>
+            <img
+              src={logoBee}
+              alt="Bee Assistant logo"
+              className="inline-block w-10 h-10 align-middle ml-3"
+            />
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl">
             Your intelligent onboarding assistant, here to help you ramp up quickly and find every answer you need.
@@ -113,7 +119,7 @@ const Home = () => {
           className="mb-12"
         >
           <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-            <Zap className="w-6 h-6 text-primary" />
+            <Zap className="w-6 h-6 text-brand-purple" />
             Quick Actions
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
@@ -163,7 +169,7 @@ const Home = () => {
               >
                 <Card className="p-6 h-full">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+                    <div className="w-10 h-10 bg-brand-purple/10 rounded-lg flex items-center justify-center text-brand-purple">
                       {section.icon}
                     </div>
                     <h3 className="text-lg font-semibold">{section.title}</h3>
@@ -171,7 +177,7 @@ const Home = () => {
                   <ul className="space-y-3">
                     {section.items.map((item, idx) => (
                       <li key={idx} className="flex gap-2 text-sm text-muted-foreground">
-                        <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-brand-yellow flex-shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -198,7 +204,7 @@ const Home = () => {
                 transition={{ delay: 0.9 + index * 0.1 }}
               >
                 <Card className="p-6">
-                  <h3 className="font-semibold mb-3 text-primary">
+                  <h3 className="font-semibold mb-3 text-brand-purple">
                     {faq.question}
                   </h3>
                   <p className="text-sm text-muted-foreground">{faq.answer}</p>
@@ -215,13 +221,16 @@ const Home = () => {
           transition={{ delay: 1.2, duration: 0.5 }}
           className="mt-12 text-center"
         >
-          <Card className="p-8 bg-gradient-to-r from-primary/10 to-primary/5">
+          <Card className="p-8 bg-gradient-to-r from-brand-plum/70 via-brand-purple/70 to-brand-yellow/60">
             <h2 className="text-2xl font-bold mb-4">Ready to get started?</h2>
             <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
               Start a conversation with Bee Assistant and get instant answers about your company.
             </p>
             <Link to="/chatbot">
-              <Button size="lg" className="group">
+              <Button
+                size="lg"
+                className="group bg-brand-yellow text-brand-plum hover:bg-brand-yellow/90 border-none shadow-lg"
+              >
                 Get Started
                 <MessageSquare className="ml-2 w-4 h-4 group-hover:scale-110 transition-transform" />
               </Button>

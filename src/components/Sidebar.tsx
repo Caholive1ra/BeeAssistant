@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { MessageSquare, BarChart3, FileText, Home, LogOut } from "lucide-react";
+import { MessageSquare, BarChart3, FileText, Home, LogOut, UserCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
 import { useToast } from "@/hooks/use-toast";
@@ -11,6 +11,7 @@ const menuItems = [
   { icon: MessageSquare, label: "Chat Assistant", path: "/chatbot" },
   { icon: BarChart3, label: "Metrics", path: "/metrics" },
   { icon: FileText, label: "Documents", path: "/documents" },
+  { icon: UserCircle, label: "Profile", path: "/profile" },
 ];
 
 const historyItems = [

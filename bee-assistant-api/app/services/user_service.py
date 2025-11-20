@@ -34,5 +34,24 @@ def get_user_by_id(db: Session, user_id: int) -> models.User | None:
     return db.get(models.User, user_id)
 
 
+def update_user_email(
+    db: Session,
+    user: models.User,
+    *,
+    new_email: str,
+    current_password: str,
+) -> models.User:
+    if not verify_password(current_password, user.password_hash):
+        raise unauthorized("Senha atual inválida")
+
+    existing = db.execute(select(models.User).where(models.User.email == new_email)).scalar_one_or_none()
+    if existing and existing.id != user.id:
+        raise bad_request("Email já está em uso")
+
+    user.email = new_email
+    db.add(user)
+    db.flush()
+    db.refresh(user)
+    return user
 
 

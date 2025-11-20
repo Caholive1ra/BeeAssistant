@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Bot, BarChart3, FileText, Home, Moon, Sun } from "lucide-react";
+import { Bot, BarChart3, FileText, Home, Moon, Sun, UserCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTheme } from "./ThemeProvider";
 import { Button } from "./ui/button";
@@ -9,6 +9,7 @@ const navItems = [
   { path: "/chatbot", label: "Chatbot", icon: Bot },
   { path: "/metrics", label: "Metrics", icon: BarChart3 },
   { path: "/documents", label: "Documents", icon: FileText },
+  { path: "/profile", label: "Profile", icon: UserCircle },
 ];
 
 export const Navbar = () => {

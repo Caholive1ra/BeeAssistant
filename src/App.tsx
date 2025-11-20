@@ -13,6 +13,7 @@ import Chatbot from "./pages/Chatbot";
 import Metrics from "./pages/Metrics";
 import Documents from "./pages/Documents";
 import NotFound from "./pages/NotFound";
+import Profile from "./pages/Profile";
 
 const queryClient = new QueryClient();
 
@@ -54,6 +55,16 @@ const App = () => (
                   <ProtectedRoute>
                     <Layout>
                       <Documents />
+                    </Layout>
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/profile"
+                element={
+                  <ProtectedRoute>
+                    <Layout>
+                      <Profile />
                     </Layout>
                   </ProtectedRoute>
                 }

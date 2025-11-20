@@ -1,10 +1,13 @@
 import { useState, useRef, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Send, Loader2, Paperclip } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import logoBee from "@/assets/logo-bee.png";
+import { useAuth } from "@/context/AuthContext";
 
 interface Message {
   id: string;
@@ -22,6 +25,10 @@ const mockResponses = [
 ];
 
 export default function Chatbot() {
+  const { user } = useAuth();
+  const userInitial = (user?.email?.charAt(0) ?? "U").toUpperCase();
+  const userAvatar = user?.profile_image_url ?? null;
+
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "1",
@@ -79,9 +86,19 @@ export default function Chatbot() {
     <div className="h-screen flex flex-col bg-background">
       {/* Top Bar with Avatar */}
       <div className="flex justify-end items-center px-6 py-4 border-b border-border">
-        <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
-          <span className="text-primary-foreground text-sm font-bold">U</span>
-        </div>
+        <Link to="/profile" aria-label="Abrir perfil" className="focus-visible:outline-none">
+          {userAvatar ? (
+            <img
+              src={userAvatar}
+              alt="Foto do perfil"
+              className="w-10 h-10 rounded-full object-cover shadow-sm hover:ring-2 hover:ring-primary transition"
+            />
+          ) : (
+            <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm hover:ring-2 hover:ring-primary transition">
+              <span className="text-brand-purple text-sm font-bold">{userInitial}</span>
+            </div>
+          )}
+        </Link>
       </div>
 
       <div className="flex-1 overflow-hidden">
@@ -96,8 +113,12 @@ export default function Chatbot() {
                 )}
               >
                 {message.role === "assistant" && (
-                  <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0 text-xl">
-                    🐝
+                  <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center flex-shrink-0">
+                    <img
+                      src={logoBee}
+                      alt="Bee Assistant logo"
+                      className="w-5 h-5 object-contain"
+                    />
                   </div>
                 )}
                 <div
@@ -124,16 +145,24 @@ export default function Chatbot() {
                   </p>
                 </div>
                 {message.role === "user" && (
-                  <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
-                    <span className="text-primary-foreground text-sm font-bold">U</span>
+                  <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center flex-shrink-0 overflow-hidden">
+                    {userAvatar ? (
+                      <img src={userAvatar} alt="Seu avatar" className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="text-brand-purple text-xs font-bold">{userInitial}</span>
+                    )}
                   </div>
                 )}
               </div>
             ))}
             {isTyping && (
               <div className="flex gap-3 animate-fade-in">
-                <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0 text-xl">
-                  🐝
+                <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center flex-shrink-0">
+                  <img
+                    src={logoBee}
+                    alt="Bee Assistant logo"
+                    className="w-5 h-5 object-contain"
+                  />
                 </div>
                 <div className="bg-card text-card-foreground border border-border rounded-2xl px-4 py-3 shadow-md">
                   <div className="flex gap-1">

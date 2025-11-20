@@ -13,6 +13,9 @@ class User(Base):
     email = Column(String(255), unique=True, index=True, nullable=False)
     password_hash = Column(String(255), nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    phone_number = Column(String(32), nullable=True)
+    profile_image_url = Column(String(512), nullable=True)
 
     conversations = relationship("Conversation", back_populates="user", cascade="all, delete-orphan")
 
@@ -52,7 +55,6 @@ class Message(Base):
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
     conversation = relationship("Conversation", back_populates="messages")
-
 
 
 

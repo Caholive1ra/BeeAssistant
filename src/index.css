@@ -9,39 +9,45 @@
 @layer base {
   :root {
     /* Bee Assistant Color System */
-    --background: 0 0% 17%;
+    --background: 0 0% 25%;
     --foreground: 0 0% 93%;
-    --card: 0 0% 18%;
+    --card: 0 0% 25%;
     --card-foreground: 0 0% 93%;
-    --popover: 0 0% 18%;
+    --popover: 0 0% 25%;
     --popover-foreground: 0 0% 93%;
-    --primary: 48 100% 54%;
+    --primary: 44.4 99.1% 55.9%;
     --primary-foreground: 0 0% 100%;
-    --primary-hover: 48 100% 45%;
-    --secondary: 0 0% 22%;
-    --secondary-foreground: 0 0% 93%;
+    --primary-hover: 44.4 99.1% 46%;
+    --secondary: 0 0% 25%;
+    --secondary-foreground: 0 0% 95%;
     --muted: 0 0% 72%;
     --muted-foreground: 0 0% 72%;
-    --accent: 48 100% 54%;
-    --accent-foreground: 0 0% 100%;
+    --accent: var(--brand-plum);
+    --accent-foreground: var(--brand-plum-foreground);
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 23%;
-    --input: 0 0% 18%;
-    --ring: 48 100% 54%;
+    --border: 0 0% 30%;
+    --input: 0 0% 25%;
+    --ring: 44.4 99.1% 55.9%;
     --radius: 0.5rem;
     --sidebar-width: 220px;
     --input-height: 84px;
+
+    /* Extended brand palette */
+    --brand-purple: 260.69 34.66% 50.78%;
+    --brand-purple-foreground: 0 0% 100%;
+    --brand-plum: 266.67 28.42% 18.63%;
+    --brand-plum-foreground: 0 0% 93%;
     
     /* Chart colors */
-    --chart-1: 48 100% 54%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
+    --chart-1: var(--primary);
+    --chart-2: var(--brand-purple);
+    --chart-3: var(--brand-plum);
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
 
     /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-hover)) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--brand-purple)) 60%, hsl(var(--brand-plum)) 100%);
     --gradient-card: linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--background)) 100%);
     
     /* Shadows */
@@ -49,7 +55,7 @@
     --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.2), 0 2px 4px -1px hsl(0 0% 0% / 0.12);
     --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.2), 0 4px 6px -2px hsl(0 0% 0% / 0.1);
     --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.2), 0 10px 10px -5px hsl(0 0% 0% / 0.08);
-    --shadow-glow: 0 0 20px hsl(var(--primary) / 0.3);
+    --shadow-glow: 0 0 25px hsl(var(--brand-purple) / 0.45);
 
     /* Transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);

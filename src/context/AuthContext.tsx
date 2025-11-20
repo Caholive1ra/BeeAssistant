@@ -3,6 +3,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 type User = {
   id: number;
   email: string;
+  phone_number?: string | null;
+  profile_image_url?: string | null;
 };
 
 type AuthContextValue = {
@@ -13,6 +15,8 @@ type AuthContextValue = {
   login: (email: string, password: string) => Promise<void>;
   register: (email: string, password: string) => Promise<void>;
   logout: () => void;
+  updateEmail: (email: string, currentPassword: string) => Promise<void>;
+  updateProfileImage: (imageDataUrl: string | null) => void;
 };
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
@@ -135,6 +139,44 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     clearAuth();
   }, [clearAuth]);
 
+  const updateEmail = useCallback(
+    async (newEmail: string, currentPassword: string) => {
+      if (!token) {
+        throw new Error("Usuário não autenticado");
+      }
+
+      const response = await fetch(`${API_URL}/users/me/email`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ email: newEmail, current_password: currentPassword }),
+      });
+
+      if (!response.ok) {
+        throw new Error(await parseErrorMessage(response));
+      }
+
+      const updatedUser: User = await response.json();
+      saveAuth(token, updatedUser);
+    },
+    [token, saveAuth]
+  );
+
+  const updateProfileImage = useCallback(
+    (imageDataUrl: string | null) => {
+      if (!user) return;
+      const updatedUser = { ...user, profile_image_url: imageDataUrl ?? null };
+      if (token) {
+        saveAuth(token, updatedUser);
+      } else {
+        setUser(updatedUser);
+      }
+    },
+    [user, token, saveAuth]
+  );
+
   const value = useMemo<AuthContextValue>(
     () => ({
       user,
@@ -144,8 +186,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       login,
       register,
       logout,
+      updateEmail,
+      updateProfileImage,
     }),
-    [user, token, loading, login, register, logout]
+    [user, token, loading, login, register, logout, updateEmail, updateProfileImage]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
@@ -158,4 +202,3 @@ export const useAuth = () => {
   }
   return context;
 };
-
