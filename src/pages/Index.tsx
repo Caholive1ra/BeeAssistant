@@ -8,23 +8,23 @@ const Index = () => {
   const features = [
     {
       icon: <Bot className="w-6 h-6" />,
-      title: "IA Conversacional",
-      description: "Assistente inteligente com IBM watsonx para respostas instantâneas e precisas"
+      title: "Conversational AI",
+      description: "Intelligent assistant powered by IBM watsonx for instant, precise answers"
     },
     {
       icon: <Zap className="w-6 h-6" />,
-      title: "Onboarding Rápido",
-      description: "Reduza o tempo de integração em até 70% com automação inteligente"
+      title: "Faster Onboarding",
+      description: "Reduce integration time by up to 70% with automation"
     },
     {
       icon: <Shield className="w-6 h-6" />,
-      title: "Segurança Corporativa",
-      description: "Dados protegidos com criptografia de nível empresarial IBM"
+      title: "Enterprise Security",
+      description: "Data protected with IBM-grade encryption and controls"
     },
     {
       icon: <TrendingUp className="w-6 h-6" />,
-      title: "Analytics Avançado",
-      description: "Métricas em tempo real sobre engajamento e performance"
+      title: "Advanced Analytics",
+      description: "Real-time metrics about engagement and performance"
     }
   ];
 
@@ -36,10 +36,10 @@ const Index = () => {
   ];
 
   const stats = [
-    { value: "70%", label: "Redução no tempo de onboarding" },
-    { value: "95%", label: "Satisfação dos colaboradores" },
-    { value: "24/7", label: "Disponibilidade do assistente" },
-    { value: "500+", label: "Empresas já utilizam" }
+    { value: "70%", label: "Less onboarding time" },
+    { value: "95%", label: "Employee satisfaction" },
+    { value: "24/7", label: "Assistant availability" },
+    { value: "500+", label: "Companies already using it" }
   ];
 
   return (
@@ -65,13 +65,13 @@ const Index = () => {
             </motion.div>
 
             <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
-              Onboarding Inteligente
+              Intelligent Onboarding
               <br />
-              <span className="text-primary">Transformado por IA</span>
+              <span className="text-primary">Powered by AI</span>
             </h1>
 
             <p className="text-xl md:text-2xl text-muted-foreground mb-10 max-w-2xl mx-auto">
-              Acelere a integração de novos colaboradores com um assistente virtual que responde dúvidas instantaneamente usando seus documentos corporativos
+              Accelerate new-hire integration with a virtual assistant that answers questions instantly using your corporate documents.
             </p>
 
             <motion.div
@@ -82,7 +82,7 @@ const Index = () => {
             >
               <Link to="/auth">
                 <Button size="lg" className="group">
-                  Começar Agora
+                  Get Started
                   <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
@@ -102,7 +102,7 @@ const Index = () => {
                   <Users className="w-5 h-5 text-muted-foreground" />
                 </div>
                 <div className="flex-1 bg-muted p-4 rounded-2xl rounded-tl-none">
-                  <p className="text-sm">Como posso solicitar meus benefícios corporativos?</p>
+                  <p className="text-sm">How can I request my corporate benefits?</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -116,9 +116,7 @@ const Index = () => {
                   className="flex-1 bg-primary/10 p-4 rounded-2xl rounded-tl-none border border-primary/20"
                 >
                   <p className="text-sm">
-                    Para solicitar seus benefícios, acesse o portal RH na seção "Meus Benefícios". 
-                    Você encontrará as opções de plano de saúde, vale-refeição e auxílio home office. 
-                    O prazo de aprovação é de até 48h úteis. 📋
+                    Visit the HR portal and open the “My Benefits” section. There you can request health care, meal allowance, or remote-work stipend. Approvals take up to 48 business hours. 📋
                   </p>
                 </motion.div>
               </div>
@@ -160,10 +158,10 @@ const Index = () => {
             className="text-center mb-16"
           >
             <h2 className="text-4xl font-bold mb-4">
-              Por que escolher nossa solução?
+              Why choose our solution?
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Tecnologia de ponta para transformar a experiência de onboarding da sua empresa
+              Cutting-edge technology to transform your company’s onboarding experience
             </p>
           </motion.div>
 
@@ -199,10 +197,10 @@ const Index = () => {
             className="text-center mb-16"
           >
             <h2 className="text-4xl font-bold mb-4">
-              Integrações Poderosas
+              Powerful Integrations
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Conecte-se facilmente com as ferramentas que sua equipe já usa
+              Connect seamlessly with the tools your team already uses
             </p>
           </motion.div>
 
@@ -242,15 +240,15 @@ const Index = () => {
               <div className="relative max-w-3xl mx-auto text-center">
                 <MessageSquare className="w-16 h-16 mx-auto mb-6 opacity-90" />
                 <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                  Pronto para revolucionar seu onboarding?
+                  Ready to revolutionize onboarding?
                 </h2>
                 <p className="text-lg mb-8 opacity-90">
-                  Junte-se a centenas de empresas que já transformaram a experiência de novos colaboradores com IA
+                  Join hundreds of companies that already elevated their new-hire experience with AI.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Link to="/auth">
                     <Button size="lg" variant="secondary" className="group">
-                      Começar Gratuitamente
+                      Start for Free
                       <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </Button>
                   </Link>

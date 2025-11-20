@@ -14,11 +14,11 @@ interface Message {
 }
 
 const mockResponses = [
-  "Olá! Eu sou o assistente de onboarding da empresa. Como posso ajudá-lo hoje?",
-  "Com base nos documentos da empresa, aqui está o que encontrei...",
-  "Essa é uma ótima pergunta! Deixe-me consultar nossa base de conhecimento.",
-  "De acordo com as políticas da empresa, você pode...",
-  "Para mais informações sobre benefícios, consulte a seção de RH no portal interno.",
+  "Hi! I’m the company’s onboarding assistant. How can I help you today?",
+  "Based on the company documents, here is what I found...",
+  "Great question! Let me check our knowledge base.",
+  "According to company policies, you can...",
+  "For more information about benefits, visit the HR section on the internal portal.",
 ];
 
 export default function Chatbot() {
@@ -27,7 +27,7 @@ export default function Chatbot() {
       id: "1",
       role: "assistant",
       content:
-        "Olá! Bem-vindo ao assistente de onboarding. Estou aqui para ajudá-lo com dúvidas sobre a empresa, processos, benefícios e muito mais. Como posso ajudar hoje?",
+        "Hello! Welcome to the onboarding assistant. I’m here to help with any questions about the company, processes, benefits, and more. How can I support you today?",
       timestamp: new Date(),
     },
   ]);
@@ -71,7 +71,7 @@ export default function Chatbot() {
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      toast.success(`Arquivo "${file.name}" anexado com sucesso!`);
+      toast.success(`File "${file.name}" attached successfully!`);
     }
   };
 
@@ -117,7 +117,7 @@ export default function Chatbot() {
                         : "text-muted-foreground"
                     )}
                   >
-                    {message.timestamp.toLocaleTimeString("pt-BR", {
+                    {message.timestamp.toLocaleTimeString("en-US", {
                       hour: "2-digit",
                       minute: "2-digit",
                     })}
@@ -163,7 +163,7 @@ export default function Chatbot() {
             <button
               onClick={() => fileInputRef.current?.click()}
               className="text-foreground hover:text-primary transition-colors flex-shrink-0"
-              aria-label="Anexar arquivo"
+              aria-label="Attach file"
             >
               <Paperclip className="w-5 h-5" />
             </button>
@@ -172,7 +172,7 @@ export default function Chatbot() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={(e) => e.key === "Enter" && handleSend()}
-              placeholder="Digite para o Bee Assistant..."
+              placeholder="Type a message for Bee Assistant..."
               className="flex-1 bg-transparent border-none outline-none text-foreground text-base placeholder:text-muted-foreground"
               disabled={isTyping}
             />
@@ -181,7 +181,7 @@ export default function Chatbot() {
               onClick={handleSend}
               disabled={!input.trim() || isTyping}
               className="text-foreground hover:text-primary transition-colors disabled:opacity-50 flex-shrink-0"
-              aria-label="Enviar mensagem"
+              aria-label="Send message"
             >
               {isTyping ? (
                 <Loader2 className="w-5 h-5 animate-spin" />

@@ -18,22 +18,22 @@ const Home = () => {
   const quickActions = [
     {
       icon: <MessageSquare className="w-6 h-6" />,
-      title: "Iniciar Conversa",
-      description: "Faça perguntas ao assistente",
+      title: "Start a Conversation",
+      description: "Ask the assistant anything",
       path: "/chatbot",
       color: "bg-primary/10 text-primary",
     },
     {
       icon: <FileText className="w-6 h-6" />,
-      title: "Ver Documentos",
-      description: "Acesse documentos corporativos",
+      title: "View Documents",
+      description: "Access corporate files",
       path: "/documents",
       color: "bg-blue-500/10 text-blue-500",
     },
     {
       icon: <TrendingUp className="w-6 h-6" />,
-      title: "Análise de Métricas",
-      description: "Confira seu progresso",
+      title: "Metrics Analysis",
+      description: "Review your progress",
       path: "/metrics",
       color: "bg-green-500/10 text-green-500",
     },
@@ -42,48 +42,48 @@ const Home = () => {
   const helpSections = [
     {
       icon: <PlayCircle className="w-5 h-5" />,
-      title: "Como Começar",
+      title: "How to Get Started",
       items: [
-        "Inicie uma conversa com o assistente clicando em 'Chat Assistant'",
-        "Faça perguntas sobre processos, benefícios ou políticas da empresa",
-        "O assistente usa documentos corporativos para dar respostas precisas",
+        "Start a conversation by clicking “Chat Assistant”",
+        "Ask about processes, benefits, or company policies",
+        "The assistant uses corporate documents for accurate answers",
       ],
     },
     {
       icon: <BookOpen className="w-5 h-5" />,
-      title: "Recursos Disponíveis",
+      title: "Available Resources",
       items: [
-        "Chat IA com respostas instantâneas baseadas em documentos",
-        "Biblioteca de documentos organizados por categoria",
-        "Métricas de uso e engajamento em tempo real",
+        "AI chat with instant, document-backed replies",
+        "Document library organized by category",
+        "Real-time usage and engagement metrics",
       ],
     },
     {
       icon: <Lightbulb className="w-5 h-5" />,
-      title: "Dicas de Uso",
+      title: "Usage Tips",
       items: [
-        "Seja específico nas perguntas para respostas mais precisas",
-        "Use o histórico para revisar conversas anteriores",
-        "Consulte documentos diretamente se preferir ler o conteúdo completo",
+        "Be specific to receive more precise answers",
+        "Use history to review previous conversations",
+        "Open documents directly if you prefer to read full content",
       ],
     },
   ];
 
   const faqs = [
     {
-      question: "Como o assistente responde minhas perguntas?",
+      question: "How does the assistant answer my questions?",
       answer:
-        "O assistente usa IBM watsonx para processar suas perguntas e buscar informações relevantes em documentos corporativos aprovados pela empresa.",
+        "It uses IBM watsonx to process each prompt and retrieve relevant information from approved corporate documents.",
     },
     {
-      question: "Minhas conversas são privadas?",
+      question: "Are my conversations private?",
       answer:
-        "Sim, todas as conversas são criptografadas e acessíveis apenas por você e administradores autorizados da empresa.",
+        "Yes. Every conversation is encrypted and only visible to you and authorized administrators.",
     },
     {
-      question: "O que fazer se não encontrar a resposta?",
+      question: "What if I can’t find an answer?",
       answer:
-        "Você pode reformular a pergunta ou entrar em contato com o RH diretamente. O assistente está sempre aprendendo!",
+        "Rephrase the question or contact HR directly. The assistant is always learning!",
     },
   ];
 
@@ -98,11 +98,10 @@ const Home = () => {
           className="mb-12"
         >
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            Bem-vindo ao <span className="text-primary">Bee Assistant</span> 🐝
+            Welcome to <span className="text-primary">Bee Assistant</span> 🐝
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl">
-            Seu assistente inteligente de onboarding. Estamos aqui para ajudá-lo a
-            se integrar rapidamente e encontrar todas as informações que precisa.
+            Your intelligent onboarding assistant, here to help you ramp up quickly and find every answer you need.
           </p>
         </motion.div>
 
@@ -115,7 +114,7 @@ const Home = () => {
         >
           <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
             <Zap className="w-6 h-6 text-primary" />
-            Ações Rápidas
+            Quick Actions
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
             {quickActions.map((action, index) => (
@@ -153,7 +152,7 @@ const Home = () => {
           transition={{ delay: 0.4, duration: 0.5 }}
           className="mb-12"
         >
-          <h2 className="text-2xl font-bold mb-6">Central de Ajuda</h2>
+          <h2 className="text-2xl font-bold mb-6">Help Center</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {helpSections.map((section, index) => (
               <motion.div
@@ -189,7 +188,7 @@ const Home = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.5 }}
         >
-          <h2 className="text-2xl font-bold mb-6">Perguntas Frequentes</h2>
+          <h2 className="text-2xl font-bold mb-6">Frequently Asked Questions</h2>
           <div className="grid md:grid-cols-2 gap-6">
             {faqs.map((faq, index) => (
               <motion.div
@@ -217,14 +216,13 @@ const Home = () => {
           className="mt-12 text-center"
         >
           <Card className="p-8 bg-gradient-to-r from-primary/10 to-primary/5">
-            <h2 className="text-2xl font-bold mb-4">Pronto para começar?</h2>
+            <h2 className="text-2xl font-bold mb-4">Ready to get started?</h2>
             <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-              Inicie uma conversa com o Bee Assistant e tire todas as suas dúvidas
-              sobre a empresa!
+              Start a conversation with Bee Assistant and get instant answers about your company.
             </p>
             <Link to="/chatbot">
               <Button size="lg" className="group">
-                Começar Agora
+                Get Started
                 <MessageSquare className="ml-2 w-4 h-4 group-hover:scale-110 transition-transform" />
               </Button>
             </Link>

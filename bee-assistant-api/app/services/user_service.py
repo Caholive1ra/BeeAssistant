@@ -30,5 +30,9 @@ def authenticate_user(db: Session, email: str, password: str) -> str:
     return token
 
 
+def get_user_by_id(db: Session, user_id: int) -> models.User | None:
+    return db.get(models.User, user_id)
+
+
 
 

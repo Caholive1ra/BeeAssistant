@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
-import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import logoBee from "@/assets/logo-bee.png";
+import { useAuth } from "@/context/AuthContext";
 
 const Auth = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -16,24 +16,13 @@ const Auth = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { login, register, isAuthenticated, loading: authLoading } = useAuth();
 
   useEffect(() => {
-    // Check if user is already logged in
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) {
-        navigate("/chatbot");
-      }
-    });
-
-    // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (session) {
-        navigate("/chatbot");
-      }
-    });
-
-    return () => subscription.unsubscribe();
-  }, [navigate]);
+    if (!authLoading && isAuthenticated) {
+      navigate("/chatbot");
+    }
+  }, [authLoading, isAuthenticated, navigate]);
 
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,34 +30,24 @@ const Auth = () => {
 
     try {
       if (isLogin) {
-        const { error } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
-        if (error) throw error;
+        await login(email, password);
         toast({
-          title: "Login realizado com sucesso!",
-          description: "Bem-vindo de volta ao Bee Assistant.",
+          title: "Login successful!",
+          description: "Welcome back to Bee Assistant.",
         });
+        navigate("/chatbot");
       } else {
-        const { error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            emailRedirectTo: `${window.location.origin}/chatbot`,
-          },
-        });
-        if (error) throw error;
+        await register(email, password);
         toast({
-          title: "Conta criada com sucesso!",
-          description: "Você já pode fazer login.",
+          title: "Account created!",
+          description: "You can log in now.",
         });
         setIsLogin(true);
       }
     } catch (error: any) {
       toast({
-        title: "Erro na autenticação",
-        description: error.message,
+        title: "Authentication error",
+        description: error.message ?? "Could not complete the action.",
         variant: "destructive",
       });
     } finally {
@@ -135,12 +114,12 @@ const Auth = () => {
 
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold mb-2">
-              {isLogin ? "Bem-vindo de volta!" : "Criar conta"}
+              {isLogin ? "Welcome back!" : "Create account"}
             </h1>
             <p className="text-muted-foreground">
               {isLogin
-                ? "Entre para acessar o Bee Assistant"
-                : "Cadastre-se para começar"}
+                ? "Sign in to access Bee Assistant"
+                : "Create an account to start"}
             </p>
           </div>
 
@@ -150,7 +129,7 @@ const Auth = () => {
               <Input
                 id="email"
                 type="email"
-                placeholder="seu@email.com"
+                placeholder="you@email.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -158,7 +137,7 @@ const Auth = () => {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="password">Senha</Label>
+              <Label htmlFor="password">Password</Label>
               <Input
                 id="password"
                 type="password"
@@ -171,7 +150,7 @@ const Auth = () => {
             </div>
 
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "Processando..." : isLogin ? "Entrar" : "Cadastrar"}
+              {loading ? "Processing..." : isLogin ? "Sign in" : "Sign up"}
             </Button>
           </form>
 
@@ -182,8 +161,8 @@ const Auth = () => {
               className="text-sm text-muted-foreground hover:text-primary transition-colors"
             >
               {isLogin
-                ? "Não tem uma conta? Cadastre-se"
-                : "Já tem uma conta? Faça login"}
+                ? "Don't have an account? Sign up"
+                : "Already have an account? Sign in"}
             </button>
           </div>
         </Card>

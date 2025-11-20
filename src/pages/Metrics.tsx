@@ -25,18 +25,18 @@ import {
 
 const monthlyData = [
   { month: "Jan", messages: 245, cost: 12.3, queries: 180 },
-  { month: "Fev", messages: 312, cost: 15.6, queries: 220 },
+  { month: "Feb", messages: 312, cost: 15.6, queries: 220 },
   { month: "Mar", messages: 428, cost: 21.4, queries: 310 },
-  { month: "Abr", messages: 389, cost: 19.5, queries: 285 },
-  { month: "Mai", messages: 502, cost: 25.1, queries: 380 },
+  { month: "Apr", messages: 389, cost: 19.5, queries: 285 },
+  { month: "May", messages: 502, cost: 25.1, queries: 380 },
   { month: "Jun", messages: 615, cost: 30.8, queries: 450 },
 ];
 
 const categoryData = [
-  { name: "Benefícios", value: 35 },
-  { name: "Processos", value: 28 },
-  { name: "Cultura", value: 22 },
-  { name: "Outros", value: 15 },
+  { name: "Benefits", value: 35 },
+  { name: "Processes", value: 28 },
+  { name: "Culture", value: 22 },
+  { name: "Other", value: 15 },
 ];
 
 const COLORS = ["hsl(217, 91%, 50%)", "hsl(217, 89%, 61%)", "hsl(217, 100%, 42%)", "hsl(214, 15%, 91%)"];
@@ -53,14 +53,14 @@ export default function Metrics() {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Dashboard de Métricas</h1>
+          <h1 className="text-3xl font-bold text-foreground">Metrics Dashboard</h1>
           <p className="text-muted-foreground mt-1">
-            Acompanhe o consumo da API e performance do sistema
+            Track API consumption and system performance
           </p>
         </div>
         <Button variant="outline" className="gap-2">
           <Download className="w-4 h-4" />
-          Exportar CSV
+          Export CSV
         </Button>
       </div>
 
@@ -70,7 +70,7 @@ export default function Metrics() {
           <CardHeader className="pb-2">
             <div className="flex justify-between items-start">
               <CardTitle className="text-sm font-medium text-muted-foreground">
-                Mensagens
+                Messages
               </CardTitle>
               <MessageSquare className="w-4 h-4 text-primary" />
             </div>
@@ -79,7 +79,7 @@ export default function Metrics() {
             <div className="text-2xl font-bold">{currentMonth.messages}</div>
             <p className="text-xs text-success flex items-center gap-1 mt-1">
               <TrendingUp className="w-3 h-3" />
-              +{messageGrowth}% vs mês anterior
+              +{messageGrowth}% vs previous month
             </p>
           </CardContent>
         </Card>
@@ -88,16 +88,16 @@ export default function Metrics() {
           <CardHeader className="pb-2">
             <div className="flex justify-between items-start">
               <CardTitle className="text-sm font-medium text-muted-foreground">
-                Custo Mensal
+                Monthly Cost
               </CardTitle>
               <DollarSign className="w-4 h-4 text-primary" />
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">R$ {currentMonth.cost.toFixed(2)}</div>
+            <div className="text-2xl font-bold">$ {currentMonth.cost.toFixed(2)}</div>
             <p className="text-xs text-warning flex items-center gap-1 mt-1">
               <TrendingUp className="w-3 h-3" />
-              +{costGrowth}% vs mês anterior
+              +{costGrowth}% vs previous month
             </p>
           </CardContent>
         </Card>
@@ -114,7 +114,7 @@ export default function Metrics() {
           <CardContent>
             <div className="text-2xl font-bold">{currentMonth.queries}</div>
             <p className="text-xs text-muted-foreground mt-1">
-              Documentos consultados
+              Documents accessed
             </p>
           </CardContent>
         </Card>
@@ -123,7 +123,7 @@ export default function Metrics() {
           <CardHeader className="pb-2">
             <div className="flex justify-between items-start">
               <CardTitle className="text-sm font-medium text-muted-foreground">
-                Usuários Ativos
+                Active Users
               </CardTitle>
               <BarChart3 className="w-4 h-4 text-primary" />
             </div>
@@ -131,7 +131,7 @@ export default function Metrics() {
           <CardContent>
             <div className="text-2xl font-bold">127</div>
             <p className="text-xs text-muted-foreground mt-1">
-              Últimos 30 dias
+              Last 30 days
             </p>
           </CardContent>
         </Card>
@@ -142,9 +142,9 @@ export default function Metrics() {
         {/* Messages & Cost Chart */}
         <Card className="border-border shadow-md">
           <CardHeader>
-            <CardTitle>Mensagens e Custo ao Longo do Tempo</CardTitle>
+            <CardTitle>Messages and Cost Over Time</CardTitle>
             <CardDescription>
-              Evolução mensal de mensagens processadas e custo da API
+              Monthly evolution of processed messages and API spend
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -182,9 +182,9 @@ export default function Metrics() {
         {/* Queries Chart */}
         <Card className="border-border shadow-md">
           <CardHeader>
-            <CardTitle>Consultas ao Discovery (RAG)</CardTitle>
+            <CardTitle>Discovery (RAG) Queries</CardTitle>
             <CardDescription>
-              Volume de queries realizadas na base de conhecimento
+              Volume of questions executed against the knowledge base
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -209,9 +209,9 @@ export default function Metrics() {
         {/* Category Distribution */}
         <Card className="border-border shadow-md lg:col-span-2">
           <CardHeader>
-            <CardTitle>Distribuição de Categorias</CardTitle>
+            <CardTitle>Category Distribution</CardTitle>
             <CardDescription>
-              Tipos de dúvidas mais comuns dos colaboradores
+              Most common types of employee questions
             </CardDescription>
           </CardHeader>
           <CardContent>

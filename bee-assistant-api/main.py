@@ -1,6 +1,7 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
 from app.api.auth import router as auth_router
 from app.api.conversation import router as conversation_router
 from app.core.config import CORS_ORIGINS
@@ -8,8 +9,15 @@ from app.db.database import engine
 from app.db.models import Base
 
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Create tables if not exist (simple dev bootstrap)
+    Base.metadata.create_all(bind=engine)
+    yield
+
+
 def create_app() -> FastAPI:
-    app = FastAPI(title="Bee Assistant API")
+    app = FastAPI(title="Bee Assistant API", lifespan=lifespan)
 
     app.add_middleware(
         CORSMiddleware,
@@ -26,13 +34,3 @@ def create_app() -> FastAPI:
 
 
 app = create_app()
-
-
-@app.on_event("startup")
-def on_startup():
-    # Create tables if not exist (simple dev bootstrap)
-    Base.metadata.create_all(bind=engine)
-
-
-
-

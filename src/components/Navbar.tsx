@@ -5,10 +5,10 @@ import { useTheme } from "./ThemeProvider";
 import { Button } from "./ui/button";
 
 const navItems = [
-  { path: "/ibm-assistant", label: "Início", icon: Home },
+  { path: "/ibm-assistant", label: "Home", icon: Home },
   { path: "/chatbot", label: "Chatbot", icon: Bot },
-  { path: "/metrics", label: "Métricas", icon: BarChart3 },
-  { path: "/documents", label: "Documentos", icon: FileText },
+  { path: "/metrics", label: "Metrics", icon: BarChart3 },
+  { path: "/documents", label: "Documents", icon: FileText },
 ];
 
 export const Navbar = () => {

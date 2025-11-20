@@ -2,39 +2,40 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { MessageSquare, BarChart3, FileText, Home, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
-import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import logoBee from "@/assets/logo-bee.png";
+import { useAuth } from "@/context/AuthContext";
 
 const menuItems = [
-  { icon: Home, label: "Início", path: "/ibm-assistant" },
+  { icon: Home, label: "Home", path: "/ibm-assistant" },
   { icon: MessageSquare, label: "Chat Assistant", path: "/chatbot" },
-  { icon: BarChart3, label: "Métricas", path: "/metrics" },
-  { icon: FileText, label: "Documentos", path: "/documents" },
+  { icon: BarChart3, label: "Metrics", path: "/metrics" },
+  { icon: FileText, label: "Documents", path: "/documents" },
 ];
 
 const historyItems = [
-  "Como configurar acesso ao sistema...",
-  "Relatório de vendas do último mês...",
+  "How to configure system access...",
+  "Last month's sales report...",
 ];
 
 export const Sidebar = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { logout } = useAuth();
 
   const handleLogout = async () => {
     try {
-      await supabase.auth.signOut();
+      logout();
       toast({
-        title: "Logout realizado",
-        description: "Até logo!",
+        title: "Signed out",
+        description: "See you soon!",
       });
       navigate("/auth");
     } catch (error: any) {
       toast({
-        title: "Erro ao sair",
-        description: error.message,
+        title: "Logout error",
+        description: error.message ?? "Please try again.",
         variant: "destructive",
       });
     }
@@ -79,7 +80,7 @@ export const Sidebar = () => {
         {/* History Section */}
         <div className="pt-8">
           <h2 className="text-xs font-bold text-muted-foreground uppercase tracking-wider px-4 mb-3">
-            Histórico
+            History
           </h2>
           <div className="space-y-2">
             {historyItems.map((item, index) => (
@@ -102,7 +103,7 @@ export const Sidebar = () => {
           className="flex items-center gap-3 w-full justify-start text-muted-foreground hover:text-foreground"
         >
           <LogOut className="w-4 h-4" />
-          <span className="text-sm font-medium">Sair</span>
+          <span className="text-sm font-medium">Sign out</span>
         </Button>
       </div>
     </aside>
